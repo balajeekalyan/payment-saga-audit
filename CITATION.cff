@@ -7,7 +7,7 @@ abstract: >-
   recommendation against fresh gateway state and executes or escalates. The
   model only sees an allow-listed, pseudonymized view with no PII or PCI data.
 type: software
-version: 0.1.0
+version: 0.1.1
 authors:
   - family-names: Kalyanasundaram
     given-names: Balajee
@@ -23,4 +23,4 @@ keywords:
   - saga
   - privacy
   - auditing
-date-released: "2026-10-31"
+date-released: "2026-12-12"

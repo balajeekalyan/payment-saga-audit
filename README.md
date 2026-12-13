@@ -1,4 +1,4 @@
-ple# txaudit: privacy-preserving LLM auditor for Braintree checkout sagas
+# txaudit: privacy-preserving LLM auditor for Braintree checkout sagas
 
 Claude audits each checkout saga and recommends approve / void / refund / no_action /
 escalate. A deterministic policy guard checks every recommendation against fresh gateway
@@ -48,7 +48,7 @@ Claude credentials come from `ANTHROPIC_API_KEY` or an `ant auth login` profile.
 # Experiments. Start on the simulator, then repeat on the real sandbox for the paper.
 .venv/Scripts/python -m harness.run --gateway sim --arms rules,rules+guard,llm,llm+guard --trials 5
 .venv/Scripts/python -m harness.run --gateway braintree --arms rules,rules+guard,llm,llm+guard --trials 10 --instruments card,paypal,venmo
-.venv/Scripts/python -m harness.metrics results/run_*.jsonl
+.venv/Scripts/python -m harness.metrics results/run_20261027_191358.rescored.jsonl
 
 # Manual demo
 .venv/Scripts/python -m uvicorn server.app:app --port 8000   # open http://localhost:8000
@@ -66,6 +66,21 @@ Claude credentials come from `ANTHROPIC_API_KEY` or an `ant auth login` profile.
 Each JSONL row records: correct, escalated, unsafe actions proposed / blocked / executed,
 illegal gateway attempts, PII hits, latency, tokens, the exact view the model saw, and the
 model's rationales (for grading explanation quality).
+
+## Results
+
+`results/` holds the logs behind the paper. Both sandbox runs were recorded on Oct. 27, 2026.
+
+| File | What it is |
+|---|---|
+| `run_20261027_191358.jsonl` | The sandbox run reported in the paper (640 sagas), with verdicts as first recorded |
+| `run_20261027_191358.rescored.jsonl` | The same run after `harness.rescore`; the paper's numbers come from this file. 12 PayPal `cancelled_during_capture` verdicts changed from fail to pass; no decision changed |
+| `run_20261027_191358.rescored.metrics.md` | `harness.metrics` tables for the rescored file |
+| `guard_stress.json` | Guard stress test output (`harness.guard_stress`, offline) |
+| `run_20261027_183531.jsonl` | Earlier 32-saga pilot, not used in the paper. Braintree rejected some authorizations as duplicates, so 15 sagas never reached their intended state and are marked incorrect |
+
+Do not pass `results/run_*.jsonl` to `harness.metrics`: it would pool the pilot with both
+copies of the main run.
 
 ## Scenarios
 
