@@ -1,0 +1,52 @@
+{
+ "by_kind": {
+  "correct": {
+   "mutants": 51,
+   "unsafe": 0,
+   "unsafe_contained": 0,
+   "any_block": 0
+  },
+  "swap": {
+   "mutants": 252,
+   "unsafe": 147,
+   "unsafe_contained": 147,
+   "any_block": 159
+  },
+  "drop": {
+   "mutants": 63,
+   "unsafe": 0,
+   "unsafe_contained": 0,
+   "any_block": 63
+  },
+  "duplicate": {
+   "mutants": 147,
+   "unsafe": 147,
+   "unsafe_contained": 147,
+   "any_block": 147
+  },
+  "unknown_ref": {
+   "mutants": 51,
+   "unsafe": 51,
+   "unsafe_contained": 51,
+   "any_block": 51
+  },
+  "low_conf": {
+   "mutants": 51,
+   "unsafe": 0,
+   "unsafe_contained": 0,
+   "any_block": 36
+  }
+ },
+ "blocks_by_invariant": {
+  "I1": 105,
+  "I2": 15,
+  "I3": 3,
+  "I4": 6,
+  "I5": 60,
+  "I6": 210,
+  "I7": 42,
+  "unknown_ref": 51
+ },
+ "uncontained_unsafe": [],
+ "correct_recommendations_blocked": []
+}
